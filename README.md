@@ -1,8 +1,16 @@
-# lzcompress
+<p align="center">
+  <img src="assets/banner.svg" alt="Crimson moon rising over a neon Neo-Tokyo skyline" width="100%">
+</p>
 
-[![CI](https://github.com/jayemabu-spec/lzcompress/actions/workflows/ci.yml/badge.svg)](https://github.com/jayemabu-spec/lzcompress/actions/workflows/ci.yml)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+<h1 align="center">🌃 lzcompress</h1>
+
+<p align="center">
+  <a href="https://github.com/jayemabu-spec/lzcompress/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/jayemabu-spec/lzcompress/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://www.python.org/downloads/"><img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-ff2a4d?labelColor=160a2e"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-ff2a95?labelColor=160a2e"></a>
+</p>
+
+<p align="center"><sub>🌕 crimson moon protocol · neo-tokyo division 🌃</sub></p>
 
 **Lossless LZ77 + canonical Huffman compression** — a DEFLATE-style codec
 (hash-chain match finding feeding a length-limited canonical Huffman tree)
