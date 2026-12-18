@@ -9,7 +9,7 @@ description = "Reed-Solomon error correction over GF(256) with Berlekamp-Massey 
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.9"
-authors = [{ name = "jayemabu-spec" }]
+authors = [{ name = "fairooz-rubayet" }]
 keywords = ["error-correction", "reed-solomon", "galois-field", "forward-error-correction"]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -27,8 +27,8 @@ test = ["pytest>=7.0"]
 reedesolomon = "reedesolomon.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/jayemabu-spec/reedesolomon"
-Repository = "https://github.com/jayemabu-spec/reedesolomon"
+Homepage = "https://github.com/fairooz-rubayet/reedesolomon"
+Repository = "https://github.com/fairooz-rubayet/reedesolomon"
 
 [tool.setuptools.packages.find]
 where = ["src"]

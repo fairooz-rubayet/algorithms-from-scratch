@@ -5,7 +5,7 @@
 <h1 align="center">🌃 reedesolomon</h1>
 
 <p align="center">
-  <a href="https://github.com/jayemabu-spec/reedesolomon/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/jayemabu-spec/reedesolomon/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/fairooz-rubayet/reedesolomon/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/fairooz-rubayet/reedesolomon/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://www.python.org/downloads/"><img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-ff2a4d?labelColor=160a2e"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-ff2a95?labelColor=160a2e"></a>
 </p>
@@ -21,7 +21,7 @@ dependencies.
 ## Quick start
 
 ```bash
-git clone https://github.com/jayemabu-spec/reedesolomon.git
+git clone https://github.com/fairooz-rubayet/reedesolomon.git
 cd reedesolomon
 pip install -e ".[test]"   # plain `pip install -e .` skips the test deps
 ```
