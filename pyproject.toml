@@ -9,7 +9,7 @@ description = "A* pathfinding on 2D grids with admissible heuristics, binary-hea
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.9"
-authors = [{ name = "jayemabu-spec" }]
+authors = [{ name = "fairooz-rubayet" }]
 keywords = ["pathfinding", "a-star", "astar", "grid", "heuristics", "robotics"]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -27,8 +27,8 @@ test = ["pytest>=7.0"]
 astargrid = "astargrid.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/jayemabu-spec/astargrid"
-Repository = "https://github.com/jayemabu-spec/astargrid"
+Homepage = "https://github.com/fairooz-rubayet/astargrid"
+Repository = "https://github.com/fairooz-rubayet/astargrid"
 
 [tool.setuptools.packages.find]
 where = ["src"]
