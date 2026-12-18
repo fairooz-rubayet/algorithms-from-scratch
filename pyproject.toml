@@ -9,7 +9,7 @@ description = "Myers O(ND) line diff with linear-space refinement and unified-di
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.9"
-authors = [{ name = "jayemabu-spec" }]
+authors = [{ name = "fairooz-rubayet" }]
 keywords = ["diff", "myers", "text-processing", "edit-distance", "unified-diff"]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -27,8 +27,8 @@ test = ["pytest>=7.0"]
 myersdiff = "myersdiff.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/jayemabu-spec/myersdiff"
-Repository = "https://github.com/jayemabu-spec/myersdiff"
+Homepage = "https://github.com/fairooz-rubayet/myersdiff"
+Repository = "https://github.com/fairooz-rubayet/myersdiff"
 
 [tool.setuptools.packages.find]
 where = ["src"]
