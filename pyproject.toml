@@ -9,7 +9,7 @@ description = "Probabilistic Hough transform line-segment detection with gradien
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.9"
-authors = [{ name = "jayemabu-spec" }]
+authors = [{ name = "fairooz-rubayet" }]
 keywords = ["computer-vision", "hough-transform", "line-detection", "image-processing"]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -27,8 +27,8 @@ test = ["pytest>=7.0"]
 houghlines = "houghlines.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/jayemabu-spec/houghlines"
-Repository = "https://github.com/jayemabu-spec/houghlines"
+Homepage = "https://github.com/fairooz-rubayet/houghlines"
+Repository = "https://github.com/fairooz-rubayet/houghlines"
 
 [tool.setuptools.packages.find]
 where = ["src"]
