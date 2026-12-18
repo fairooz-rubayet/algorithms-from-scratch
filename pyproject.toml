@@ -9,7 +9,7 @@ description = "Viterbi decoding: generic trellis/HMM sequence decoding and K=7 c
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.9"
-authors = [{ name = "jayemabu-spec" }]
+authors = [{ name = "fairooz-rubayet" }]
 keywords = ["viterbi", "hmm", "convolutional-code", "channel-decoding", "dynamic-programming"]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -27,8 +27,8 @@ test = ["pytest>=7.0"]
 viterbidec = "viterbidec.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/jayemabu-spec/viterbidec"
-Repository = "https://github.com/jayemabu-spec/viterbidec"
+Homepage = "https://github.com/fairooz-rubayet/viterbidec"
+Repository = "https://github.com/fairooz-rubayet/viterbidec"
 
 [tool.setuptools.packages.find]
 where = ["src"]
