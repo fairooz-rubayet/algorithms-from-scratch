@@ -12,8 +12,8 @@
 
 <p align="center"><sub>🌕 crimson moon protocol · neo-tokyo division 🌃</sub></p>
 
-**Reed–Solomon error correction over GF(256)** — systematic encoding plus
-Berlekamp–Massey/Chien/Forney decoding with erasure support and
+**Reed-Solomon error correction over GF(256)**, systematic encoding plus
+Berlekamp-Massey/Chien/Forney decoding with erasure support and
 always-verified corrections (never silently mis-decodes). The code family
 behind QR codes, CDs/DVDs, and deep-space links. Pure Python, zero runtime
 dependencies.
@@ -54,7 +54,7 @@ reedesolomon demo                      # correction table + benchmark
 ```
 message ──▶ systematic encode (generator g(x)=∏(x−α^i)) ──▶ codeword = msg ∥ parity
                                                                       │
-noisy word ──▶ syndromes ──▶ Berlekamp–Massey ──▶ Chien search ──▶ Forney magnitudes
+noisy word ──▶ syndromes ──▶ Berlekamp-Massey ──▶ Chien search ──▶ Forney magnitudes
                                                                       │
                                                     verify syndromes = 0 ──▶ message
 ```
@@ -64,11 +64,11 @@ noisy word ──▶ syndromes ──▶ Berlekamp–Massey ──▶ Chien sear
 2. **Encode** by polynomial long division: parity is the remainder of
    `msg·x^nsym` modulo the generator, so every codeword vanishes at
    α⁰…α^(nsym−1) (asserted directly in tests).
-3. **Decode** — syndromes → Berlekamp–Massey locator polynomial →
+3. **Decode**, syndromes → Berlekamp-Massey locator polynomial →
    Chien search finds the erroneous positions → Forney gives their
    magnitudes. Erasures fold in through the erasure locator and
    Forney syndromes.
-4. **Verify** — the corrected word's syndromes are recomputed and must
+4. **Verify**, the corrected word's syndromes are recomputed and must
    be zero; over-budget damage raises `UncorrectableError` instead of
    returning plausible-looking garbage.
 
