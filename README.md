@@ -12,7 +12,7 @@
 
 <p align="center"><sub>🌕 crimson moon protocol · neo-tokyo division 🌃</sub></p>
 
-**A\* pathfinding on 2D grids** — optimal heuristic search with a binary-heap
+**A\* pathfinding on 2D grids**, optimal heuristic search with a binary-heap
 open list, admissible heuristics, a Dijkstra reference implementation, and
 string-pulling path smoothing. Pure Python, zero runtime dependencies.
 
@@ -55,19 +55,19 @@ ASCII / random map ──▶ flat occupancy array ──▶ A* (heap open list)
                                    path ──▶ string-pulling smoothing ──▶ shortcuts
 ```
 
-1. **Grid** — a flat `width*height` blocked/free array. Moves are
+1. **Grid**, a flat `width*height` blocked/free array. Moves are
    4-connected (cost 1) or 8-connected (diagonals cost √2) with the
    no-corner-cutting rule: a diagonal step is legal only when both
    orthogonal corner cells are free.
-2. **A\*** — the open list is a binary heap (`heapq`) with a monotonic
+2. **A\***, the open list is a binary heap (`heapq`) with a monotonic
    tie-break counter, so pops are O(log n) and deterministic. `g`
-   scores and parent pointers live in flat arrays — no per-node objects
+   scores and parent pointers live in flat arrays, no per-node objects
    or dict hashing in the hot loop.
-3. **Heuristics** — manhattan (4-connected), octile (8-connected),
+3. **Heuristics**, manhattan (4-connected), octile (8-connected),
    euclidean, chebyshev; all admissible and consistent for their
-   connectivity modes, so the returned cost is **optimal** — identical
+   connectivity modes, so the returned cost is **optimal**, identical
    to Dijkstra's (cross-checked in every test).
-4. **Smoothing** — string pulling replaces grid-hugging runs with
+4. **Smoothing**, string pulling replaces grid-hugging runs with
    verified line-of-sight shortcuts (Bresenham walk, corner rule
    enforced). Cost can only stay equal or drop.
 
