@@ -12,7 +12,7 @@
 
 <p align="center"><sub>🌕 crimson moon protocol · neo-tokyo division 🌃</sub></p>
 
-**Viterbi decoding** — the dynamic-programming algorithm that finds the
+**Viterbi decoding**, the dynamic-programming algorithm that finds the
 most likely state path through a trellis instead of searching all
 ``S^T`` paths exponentially. Ships a generic trellis/HMM decoder plus a
 K=7 rate-1/2 convolutional codec (the NASA/Voyager standard) with
@@ -52,11 +52,11 @@ states ──▶ per-step trellis ──▶ DP: best cost to each state
                           traceback from best final state
 ```
 
-1. **Generic DP** (`trellis.py`) — `viterbi_min_cost` minimises
+1. **Generic DP** (`trellis.py`), `viterbi_min_cost` minimises
    initial + per-step transition costs; `hmm_viterbi` wraps it in the
    log domain so vanishing probabilities (e.g. e⁻¹⁰⁰⁰) never underflow
    to zero. Deterministic tie-breaking (lowest index wins).
-2. **Convolutional code** (`convolutional.py`) — rate-1/2, K=7,
+2. **Convolutional code** (`convolutional.py`), rate-1/2, K=7,
    zero-tail termination; the 64-state transition table
    `(next_state, out1, out2)` is precomputed once, so decoding is
    table lookups + Hamming metrics: O(64) work per received bit pair
@@ -65,7 +65,7 @@ states ──▶ per-step trellis ──▶ DP: best cost to each state
 ### Why not brute force?
 
 Enumerating paths costs S^T sequence evaluations (2⁷=128 for the demo
-toy — fine there, and the tests cross-check against it). The DP keeps
+toy, fine there, and the tests cross-check against it). The DP keeps
 only the best predecessor per state: O(T·S²) time. For the
 convolutional code that turns an impossible 2^20000 search into
 ~0.5 s for 20,000 info bits.
