@@ -12,8 +12,7 @@
 
 <p align="center"><sub>🌕 crimson moon protocol · neo-tokyo division 🌃</sub></p>
 
-**DBSCAN density-based clustering accelerated with a balanced k-d tree** —
-core/border/noise labelling that finds arbitrarily shaped clusters, with a
+**DBSCAN density-based clustering accelerated with a balanced k-d tree**, core/border/noise labelling that finds arbitrarily shaped clusters, with a
 brute-force reference implementation kept for label-for-label cross-checks.
 Pure Python, zero runtime dependencies.
 
@@ -56,7 +55,7 @@ points ──▶ balanced k-d tree ──▶ eps-neighbourhood queries ──▶
 1. **Core points** have at least `min_samples` points (themselves
    included) within `eps`; clusters grow breadth-first from cores,
    reached non-core points become border points, the rest is noise.
-2. **k-d tree** — points are stored in a median-split balanced tree.
+2. **k-d tree**, points are stored in a median-split balanced tree.
    A radius query descends the near child always and the far child
    only when the splitting plane is within `eps`, visiting roughly
    O(log n + hits) nodes instead of scanning all n points.
@@ -70,7 +69,7 @@ Naive DBSCAN answers O(n) region queries by scanning all points each
 time: O(n²). With the tree, expected cost drops to about O(n log n)
 in low dimensions. Measured on the demo benchmark (2,000 seeded
 points, 4 clusters): **0.66 s with the k-d tree vs 4.0 s naive
-(6.0×)** — and the labels are identical, verified in both the demo
+(6.0×)**, and the labels are identical, verified in both the demo
 and the test suite. (Wall times are machine-dependent; the label
 agreement is exact.)
 
@@ -85,9 +84,9 @@ benchmark: 2000 points -> 4 clusters; kd-tree 0.664s vs naive 4.001s (6.0x)
 all demo checks passed
 ```
 
-* **moons** — two interleaved arcs that centroid methods merge but
+* **moons**, two interleaved arcs that centroid methods merge but
   density connects correctly into two clusters.
-* **ring+center** — a hollow ring separates cleanly from its centre.
+* **ring+center**, a hollow ring separates cleanly from its centre.
 
 ## Package layout
 
