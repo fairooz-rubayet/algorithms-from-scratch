@@ -12,7 +12,7 @@
 
 <p align="center"><sub>🌕 crimson moon protocol · neo-tokyo division 🌃</sub></p>
 
-**Myers O(ND) line diff** — the algorithm behind `git diff`, implemented with
+**Myers O(ND) line diff**, the algorithm behind `git diff`, implemented with
 common-prefix/suffix stripping, a Hirschberg linear-space variant, and
 standard unified-diff output. Pure Python, zero runtime dependencies.
 
@@ -53,14 +53,14 @@ lines a, b ──▶ strip common prefix/suffix ──▶ Myers greedy search by
                               edit script ──▶ apply / stats / unified diff
 ```
 
-1. **Strip** the common prefix and suffix — unchanged file regions cost
+1. **Strip** the common prefix and suffix, unchanged file regions cost
    O(1) and never enter the search.
-2. **Myers greedy search** — for edit distance `D = 0, 1, 2, ...` it
+2. **Myers greedy search**, for edit distance `D = 0, 1, 2, ...` it
    computes, per diagonal `k`, the furthest point reachable with `D`
    edits plus free "snake" matches. The first `D` that reaches the end
    is optimal by construction; V-array snapshots per step allow
    backtracking the actual script.
-3. **Linear-space variant** — Hirschberg's algorithm recovers an LCS
+3. **Linear-space variant**, Hirschberg's algorithm recovers an LCS
    (hence a shortest script) with O(min(N, M)) memory instead of an
    O(N·M) table or the greedy trace.
 
