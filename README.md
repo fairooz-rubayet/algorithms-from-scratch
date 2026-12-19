@@ -12,7 +12,7 @@
 
 <p align="center"><sub>🌕 crimson moon protocol · neo-tokyo division 🌃</sub></p>
 
-**Probabilistic Hough line-segment detection** — gradient-directed and
+**Probabilistic Hough line-segment detection**, gradient-directed and
 random-sample voting in `(θ, ρ)` space, peak extraction with non-maximum
 suppression, and gap-aware segment linking. Dependency-free Python (no
 OpenCV/numpy): images are plain lists, PGM/ASCII I/O included.
@@ -52,17 +52,17 @@ edge points ──▶ vote (θ,ρ) accumulator ──▶ peak NMS ──▶ proj
         or all θ bins (180 votes)                   ──▶ segments ≥ min_length
 ```
 
-1. **Voting** — each edge point votes for lines `ρ = x·cosθ + y·sinθ`.
+1. **Voting**, each edge point votes for lines `ρ = x·cosθ + y·sinθ`.
    Points carrying a Sobel gradient vote only for their normal angle
    (1 vote instead of 180); plain binary points vote all θ bins.
-2. **Probabilistic sampling** — `sample_fraction < 1` votes a seeded
+2. **Probabilistic sampling**, `sample_fraction < 1` votes a seeded
    random subset (deterministic per seed); peaks are still segmented
    against the full point set.
-3. **Peaks** — accumulator cells above `threshold`, non-maximum
+3. **Peaks**, accumulator cells above `threshold`, non-maximum
    suppressed in (θ, ρ); a segment-level de-duplication then removes
    adjacent-bin re-descriptions of one physical line (requiring real
    overlap along the line, so collinear dashes stay separate).
-4. **Linking** — supporting points are projected onto the line,
+4. **Linking**, supporting points are projected onto the line,
    sorted, and split into runs at gaps > `max_gap`; runs shorter
    than `min_length` are discarded.
 
@@ -71,7 +71,7 @@ edge points ──▶ vote (θ,ρ) accumulator ──▶ peak NMS ──▶ proj
 Precomputed per-bin trig tables and a flat accumulator keep the inner
 loop to arithmetic + indexing. On the demo's 400×400 scene (1,649 edge
 pixels): exhaustive voting 0.10 s vs 10%-sampled 0.02 s, both finding
-the planted lines (6–7 segments for 5 lines; crossings can split one
+the planted lines (6-7 segments for 5 lines; crossings can split one
 line into two collinear pieces).
 
 ## Demo results
