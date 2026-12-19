@@ -12,7 +12,7 @@
 
 <p align="center"><sub>🌕 crimson moon protocol · neo-tokyo division 🌃</sub></p>
 
-**Lossless LZ77 + canonical Huffman compression** — a DEFLATE-style codec
+**Lossless LZ77 + canonical Huffman compression**, a DEFLATE-style codec
 (hash-chain match finding feeding a length-limited canonical Huffman tree)
 in dependency-free Python. Pure Python, zero runtime dependencies.
 
@@ -49,20 +49,20 @@ bytes ──▶ LZ77 tokenize ──▶ symbol stream ──▶ canonical Huffma
                              match = 256       codes rebuilt on decode)
 ```
 
-1. **LZ77 tokenize** — 3-byte prefixes are hashed to chains of recent
+1. **LZ77 tokenize**, 3-byte prefixes are hashed to chains of recent
    positions; each position follows at most `max_chain` (default 32)
    candidates inside a 4 KiB sliding window instead of scanning the
    whole window (the naive matcher is O(window) per byte). Overlapping
    matches (length > distance) are supported.
-2. **Symbol stream** — literals are symbols 0–255; a match is the single
+2. **Symbol stream**, literals are symbols 0-255; a match is the single
    symbol 256 followed by raw extra bits (12-bit distance−1, 8-bit
    length−3), so one Huffman tree prices both literal skew and match
    frequency.
-3. **Canonical Huffman** — code lengths are built from frequencies,
+3. **Canonical Huffman**, code lengths are built from frequencies,
    limited to 15 bits (DEFLATE-style) with Kraft-sum repair, then
    canonical codes are assigned from lengths alone. The header stores
-   only `(symbol, length)` pairs — decoder rebuilds identical codes.
-4. **Bit packing** — MSB-first everywhere; decoding stops at the
+   only `(symbol, length)` pairs, decoder rebuilds identical codes.
+4. **Bit packing**, MSB-first everywhere; decoding stops at the
    header's original length and raises `ValueError` on bad magic,
    truncated headers, invalid codes, or impossible distances.
 
