@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "viterbidec"
+version = "0.1.0"
+description = "Viterbi decoding: generic trellis/HMM sequence decoding and K=7 convolutional codes"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "fairooz-rubayet" }]
+keywords = ["viterbi", "hmm", "convolutional-code", "channel-decoding", "dynamic-programming"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[project.scripts]
+viterbidec = "viterbidec.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/fairooz-rubayet/viterbidec"
+Repository = "https://github.com/fairooz-rubayet/viterbidec"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
